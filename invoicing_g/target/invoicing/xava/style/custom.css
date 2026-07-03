@@ -1,0 +1,20 @@
+#ox_invoicing_InvoiceDashboard__editor_totalInvoiced .ox-large-display {
+    width: 505px;
+    margin-right: -5px;
+    padding-right: 0px;
+}
+
+#ox_invoicing_InvoiceDashboard__editor_numberOfCustomers .ox-large-display {
+    width: 300px;
+}
+
+#ox_invoicing_InvoiceDashboard__editor_numberOfInvoices .ox-large-display {
+    width: 300px;
+}
+
+#ox_invoicing_InvoiceDashboard__core .ox-view {
+    max-width: 1300px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
