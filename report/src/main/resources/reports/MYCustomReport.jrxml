@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="MiPrimerReporte"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="555"
+    leftMargin="20"
+    rightMargin="20"
+    topMargin="20"
+    bottomMargin="20"
+    uuid="d290f1ee-6c54-4b01-90e6-d701748f0851">
+
+    <detail>
+        <band height="40">
+            <staticText>
+                <reportElement x="20" y="10" width="200" height="20"/>
+                <text><![CDATA[Mi primer reporte]]></text>
+            </staticText>
+        </band>
+    </detail>
+
+</jasperReport>
