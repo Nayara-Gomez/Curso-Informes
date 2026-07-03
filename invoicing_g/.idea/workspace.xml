@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9c0fcd56-4a2f-41f0-91fa-54a0c284e6ad" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000000096678" />
+      <entry key="S60" value="1.0000154720453114" />
+      <entry key="M2" value="1.0198607278059726" />
+      <entry key="M5" value="2.5217344226789593" />
+      <entry key="M10" value="7.651079638342946" />
+      <entry key="M15" value="11.942406732130168" />
+      <entry key="M30" value="19.075575006049007" />
+      <entry key="H1" value="24.271857918228424" />
+      <entry key="H2" value="27.418291268689845" />
+      <entry key="H4" value="29.15106374230663" />
+      <entry key="D1" value="30.683444453038003" />
+      <entry key="W1" value="30.95456759179762" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.34982226810631E-184" />
+      <entry key="S5" value="2.8321133773613042E-74" />
+      <entry key="S10" value="1.68288840312164E-37" />
+      <entry key="S30" value="5.521008798248546E-13" />
+      <entry key="S60" value="7.430349115787594E-7" />
+      <entry key="M2" value="8.619947282778237E-4" />
+      <entry key="M5" value="0.05945684277029247" />
+      <entry key="M10" value="0.24383773860970018" />
+      <entry key="M15" value="0.3903018543436693" />
+      <entry key="M30" value="0.6247414299881746" />
+      <entry key="H1" value="0.7904058640901993" />
+      <entry key="H2" value="0.8890477288032398" />
+      <entry key="H4" value="0.9428932754046133" />
+      <entry key="D1" value="0.9902475039991772" />
+      <entry key="W1" value="0.9986009277497133" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="8.763872947670252E-6" />
+      <entry key="MS500" value="0.09739557245756247" />
+      <entry key="S2" value="0.55864356903611" />
+      <entry key="S5" value="0.7922348109249692" />
+      <entry key="S10" value="0.8900757332524964" />
+      <entry key="S30" value="0.9619274546748932" />
+      <entry key="S60" value="0.9807951404351227" />
+      <entry key="M2" value="1.0110159963727847" />
+      <entry key="M5" value="2.5758546318883866" />
+      <entry key="M10" value="7.8898793203065845" />
+      <entry key="M15" value="12.328063289150549" />
+      <entry key="M30" value="19.69694515275313" />
+      <entry key="H1" value="25.06020210088278" />
+      <entry key="H2" value="28.30619527568887" />
+      <entry key="H4" value="30.093354212962765" />
+      <entry key="D1" value="31.67358694148463" />
+      <entry key="W1" value="31.953153402541947" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3FtlYu6TtTC7c9qntUpTpvHnrEZ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.invoicing.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "Maven.invoicing [package].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/ngome/IdeaProjects/invoicing_g",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn package" />
+    </option>
+  </component>
+  <component name="RunManager">
+    <configuration name="invoicing" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.tuempresa.invoicing.run.invoicing" />
+      <module name="invoicing" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.tuempresa.invoicing.run.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.invoicing" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.25134.95" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.25134.95" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9c0fcd56-4a2f-41f0-91fa-54a0c284e6ad" name="Changes" comment="" />
+      <created>1782902300879</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1782902300879</updated>
+      <workItem from="1782902302020" duration="1898000" />
+      <workItem from="1782976163038" duration="2479000" />
+      <workItem from="1782982842629" duration="742000" />
+      <workItem from="1782983610434" duration="2044000" />
+      <workItem from="1783067405438" duration="3397000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
