@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://jasperreports.sourceforge.net/jasperreports
+        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="InvoiceDetail"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="555"
+    leftMargin="20"
+    rightMargin="20"
+    topMargin="20"
+    bottomMargin="20"
+    uuid="11111111-2222-3333-4444-555555555555">
+
+    <!-- ================= PARAMETERS (CABECERA) ================= -->
+
+    <parameter name="invoiceId" class="java.lang.Integer"/>
+    <parameter name="customerName" class="java.lang.String"/>
+    <parameter name="invoiceDate" class="java.lang.String"/>
+
+    <!-- ================= FIELDS (DETALLE) ================= -->
+
+    <field name="quantity" class="java.lang.Integer"/>
+    <field name="product.number" class="java.lang.Integer"/>
+    <field name="product.description" class="java.lang.String"/>
+    <field name="pricePerUnit" class="java.math.BigDecimal"/>
+    <field name="amount" class="java.math.BigDecimal"/>
+
+    <!-- ================= TITLE (FACTURA) ================= -->
+
+    <title>
+        <band height="80">
+
+            <textField>
+                <reportElement x="20" y="10" width="300" height="20"/>
+                <textFieldExpression><![CDATA["Invoice ID: " + $P{invoiceId}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="20" y="30" width="300" height="20"/>
+                <textFieldExpression><![CDATA["Customer: " + $P{customerName}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="20" y="50" width="300" height="20"/>
+                <textFieldExpression><![CDATA["Date: " + $P{invoiceDate}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+    <!-- ================= COLUMN HEADER ================= -->
+
+    <columnHeader>
+        <band height="20">
+
+            <staticText>
+                <reportElement x="20" y="0" width="60" height="20"/>
+                <text><![CDATA[Qty]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="90" y="0" width="80" height="20"/>
+                <text><![CDATA[Product]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="180" y="0" width="120" height="20"/>
+                <text><![CDATA[Description]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="310" y="0" width="80" height="20"/>
+                <text><![CDATA[Price]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="400" y="0" width="80" height="20"/>
+                <text><![CDATA[Amount]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- ================= DETAIL (LISTA) ================= -->
+
+    <detail>
+        <band height="25">
+
+            <textField>
+                <reportElement x="20" y="0" width="60" height="20"/>
+                <textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="90" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA[$F{product.number}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="180" y="0" width="120" height="20"/>
+                <textFieldExpression><![CDATA[$F{product.description}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="310" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA["$ " + $F{pricePerUnit}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="400" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA["$ " + $F{amount}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!-- ================= COLUMN FOOTER ================= -->
+
+    <columnFooter>
+        <band height="30">
+
+            <staticText>
+                <reportElement x="310" y="5" width="80" height="20"/>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="400" y="5" width="80" height="20"/>
+                <textFieldExpression><![CDATA["$ " + $F{amount}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </columnFooter>
+
+</jasperReport>
