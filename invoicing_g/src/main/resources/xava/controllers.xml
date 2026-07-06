@@ -1,0 +1,149 @@
+﻿<?xml version = "1.0" encoding = "ISO-8859-1"?>
+
+<!DOCTYPE controllers SYSTEM "dtds/controllers.dtd">
+
+<!-- 
+Controllers doc: 
+https://www.openxava.org/OpenXavaDoc/docs/controllers_en.html
+
+Default controllers included in OpenXava (you can extend from them):
+https://github.com/openxava/openxava/blob/master/openxava/src/main/resources/xava/default-controllers.xml
+ 
+Examples of controllers (from test application):
+https://github.com/openxava/openxava/blob/master/openxavatest/src/main/resources/xava/controllers.xml
+-->
+
+<controllers>
+    
+    <!-- Environment variable:
+    <env-var name="invoicing_DEFAULT_YEAR" value="2025"/> 
+    -->
+    
+    <!-- Session object:
+    <object name="invoicing_activeYear" class="java.lang.Integer" value="2025" 
+    	    scope="global"/>    
+    -->
+    
+    <!-- Controller:
+    <controller name="Warehouse">
+    	<extends controller="Typical"/>
+    	<action name="new" icon="plus-box-multiple" keystroke="Control N"
+        	class="com.tuempresa.invoicing.actions.CreateWarehouseAction">
+    	</action>
+	</controller>    
+    -->
+    
+	<env-var name="XAVA_SEARCH_ACTION"
+		value="Invoicing.searchExcludingDeleted" />
+	<controller name="Invoicing"> 
+
+		<extends controller="Typical" /> <!-- It has all the actions from Typical -->
+
+		<!-- Typical already has a 'delete' action, by using the same name we override it -->
+		<action name="delete" mode="detail" confirm="true"
+			class="com.tuempresa.invoicing.actions.InvoicingDeleteAction"
+			icon="delete" available-on-new="false" keystroke="Control D" />
+
+		<action name="searchExcludingDeleted" hidden="true"
+			class="com.tuempresa.invoicing.actions.SearchExcludingDeletedAction" />
+
+		<action name="deleteSelected" mode="list" confirm="true"
+			process-selected-items="true" icon="delete"
+			class="com.tuempresa.invoicing.actions.InvoicingDeleteSelectedAction"
+			keystroke="Control D" />
+
+		<action name="deleteRow" mode="NONE" confirm="true"
+			class="com.tuempresa.invoicing.actions.InvoicingDeleteSelectedAction"
+			icon="delete" in-each-row="true" />
+
+		<action name="printInvoiceDetail"
+		        class="com.tuempresa.invoicing.actions.PrintInvoiceDetailAction"	mode="detail"	icon="printer"/>
+		<action name="printInvoiceList"
+		        class="com.tuempresa.invoicing.actions.PrintInvoiceListAction"
+		        mode="list"
+		        icon="printer"/>
+
+		<action name="printInvoiceWithOrders"
+		        class="com.tuempresa.invoicing.actions.PrintInvoiceWithOrdersAction"
+		        mode="detail"
+		        icon="printer"/>
+	</controller>
+
+
+	<controller name="Trash">
+		<action name="restore" mode="list"
+			class="com.tuempresa.invoicing.actions.InvoicingDeleteSelectedAction">
+			<set property="restore" value="true" /> <!-- Initialize the restore property to -->
+			<!-- true before calling the execute() method of the action -->
+		</action>
+	</controller>
+
+
+	<controller name="Order">
+		<extends controller="Invoicing" /> <!-- In order to have the standard actions -->
+
+		<action name="createInvoice" mode="detail"
+			class="com.tuempresa.invoicing.actions.CreateInvoiceFromOrderAction" />
+		<!-- mode="detail" : Only in detail mode -->
+
+		<!-- The new action -->
+		<action name="createInvoiceFromSelectedOrders" mode="list"
+			class="com.tuempresa.invoicing.actions.CreateInvoiceFromSelectedOrdersAction" />
+		<!-- mode="list": Only shown in list mode -->
+
+		<action name="searchInvoice"
+			class="com.tuempresa.invoicing.actions.SearchInvoiceFromOrderAction"
+			hidden="true" icon="magnify" />
+		<!-- hidden="true" : Because we don't want the action to be shown in module 
+			button bar icon="magnify" : The same icon as for the standard search action -->
+	</controller>
+
+
+	<controller name="InvoiceEdition">
+
+		<action name="save"
+			class="com.tuempresa.invoicing.actions.SaveInvoiceAction"
+			keystroke="Control S" />
+
+		<action name="close" class="org.openxava.actions.CancelAction" />
+
+	</controller>
+
+
+	<controller name="Invoice">
+		<extends controller="Invoicing" />
+
+		<action name="addOrders"
+			class="com.tuempresa.invoicing.actions.GoAddOrdersToInvoiceAction"
+			hidden="true" icon="table-row-plus-after" />
+		<!-- hidden="true" : Because we don't want the action to be shown in module 
+			button bar icon="table-row-plus-after" : The same icon as for the standard 
+			action -->
+
+	</controller>
+
+	<controller name="AddOrdersToInvoice">
+		<extends controller="AddToCollection" /> <!-- Extends from the standard controller -->
+
+		<!-- Overwrites the action to add -->
+		<action name="add"
+			class="com.tuempresa.invoicing.actions.AddOrdersToInvoiceAction" />
+
+	</controller>
+
+	<controller name="Product">
+		<extends controller="Invoicing"/>
+		<action name="printProductDetail"
+		        class="com.tuempresa.invoicing.actions.PrintProductAction"	mode="detail"	icon="printer"/>
+	</controller>
+
+	<controller name="Customer">
+		<extends controller="Invoicing"/>
+		<action name="printCustomerInvoices"
+		        class="com.tuempresa.invoicing.actions.PrintCustomerInvoicesAction"
+		        mode="detail"
+		        icon="printer"/>
+	</controller>
+    
+</controllers>
+
