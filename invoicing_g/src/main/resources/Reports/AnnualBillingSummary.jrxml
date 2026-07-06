@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="CustomerInvoicesByStateCity"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="555"
+    leftMargin="20"
+    rightMargin="20"
+    topMargin="20"
+    bottomMargin="20">
+
+    <!-- FIELDS -->
+    <field name="name" class="java.lang.String"/>
+    <field name="state" class="java.lang.String"/>
+    <field name="city" class="java.lang.String"/>
+    <field name="invoice_count" class="java.lang.Long"/>
+    <field name="total_amount" class="java.math.BigDecimal"/>
+
+    <!-- TITLE -->
+    <title>
+        <band height="30">
+            <staticText>
+                <reportElement x="0" y="5" width="300" height="20"/>
+                <text><![CDATA[Customer Invoice Summary]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <!-- COLUMN HEADER -->
+    <columnHeader>
+        <band height="20">
+
+            <staticText>
+                <reportElement x="0" y="0" width="150" height="20"/>
+                <text><![CDATA[Name]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="150" y="0" width="80" height="20"/>
+                <text><![CDATA[State]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="230" y="0" width="80" height="20"/>
+                <text><![CDATA[City]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="310" y="0" width="100" height="20"/>
+                <text><![CDATA[Invoices]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="410" y="0" width="120" height="20"/>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- DETAIL -->
+    <detail>
+        <band height="20">
+
+            <textField>
+                <reportElement x="0" y="0" width="150" height="20"/>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="150" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA[$F{state}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="230" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA[$F{city}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="310" y="0" width="100" height="20"/>
+                <textFieldExpression><![CDATA[$F{invoice_count}]]></textFieldExpression>
+            </textField>
+
+            <textField pattern="#,##0.00">
+                <reportElement x="410" y="0" width="120" height="20"/>
+                <textFieldExpression><![CDATA[$F{total_amount}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>
