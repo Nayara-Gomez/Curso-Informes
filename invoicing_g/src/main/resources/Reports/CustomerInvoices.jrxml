@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://jasperreports.sourceforge.net/jasperreports
+        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="CustomerInvoices"
+    pageWidth="595"
+    pageHeight="842"
+    columnWidth="555"
+    leftMargin="20"
+    rightMargin="20"
+    topMargin="20"
+    bottomMargin="20">
+
+    <!-- Parámetros -->
+    <parameter name="number" class="java.lang.Integer"/>
+    <parameter name="name" class="java.lang.String"/>
+
+    <!-- Consulta -->
+    <queryString language="SQL">
+        <![CDATA[
+SELECT
+    d.DATE,
+    d.NUMBER,
+    d.TOTALAMOUNT,
+    COUNT(d.OID) AS PRODUCT_VARIETIES,
+    SUM(dd.QUANTITY) AS PRODUCT_QUANTITIES
+FROM COMMERCIALDOCUMENT d
+LEFT JOIN COMMERCIALDOCUMENT_DETAILS dd
+    ON dd.COMMERCIALDOCUMENT_OID = d.OID
+WHERE d.CUSTOMER_NUMBER = $P{number}
+  AND d.DTYPE = 'Invoice'
+  AND d.DELIVERED = false
+  AND d.DELETED = false
+GROUP BY d.OID
+ORDER BY d.DATE
+        ]]>
+    </queryString>
+
+    <!-- Fields -->
+
+    <field name="DATE" class="java.sql.Date"/>
+
+    <field name="NUMBER" class="java.lang.Integer"/>
+
+    <field name="TOTALAMOUNT" class="java.math.BigDecimal"/>
+
+    <field name="PRODUCT_VARIETIES" class="java.lang.Long"/>
+
+    <field name="PRODUCT_QUANTITIES" class="java.lang.Long"/>
+
+    <!-- Título -->
+
+    <title>
+        <band height="40">
+
+            <staticText>
+                <reportElement x="0" y="5" width="170" height="20"/>
+                <text><![CDATA[Customer invoices]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="180" y="5" width="250" height="20"/>
+                <textFieldExpression><![CDATA[$P{name}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+    <!-- Cabecera -->
+
+    <columnHeader>
+        <band height="22">
+
+            <staticText>
+                <reportElement x="0" y="0" width="90" height="20"/>
+                <text><![CDATA[Date]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="90" y="0" width="70" height="20"/>
+                <text><![CDATA[Number]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="160" y="0" width="100" height="20"/>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="260" y="0" width="140" height="20"/>
+                <text><![CDATA[Product varieties]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="400" y="0" width="140" height="20"/>
+                <text><![CDATA[Product quantities]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- Detalle -->
+
+    <detail>
+        <band height="20">
+
+            <textField pattern="dd/MM/yyyy">
+                <reportElement x="0" y="0" width="90" height="20"/>
+                <textFieldExpression><![CDATA[$F{DATE}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="90" y="0" width="70" height="20"/>
+                <textFieldExpression><![CDATA[$F{NUMBER}]]></textFieldExpression>
+            </textField>
+
+            <textField pattern="#,##0.00">
+                <reportElement x="160" y="0" width="100" height="20"/>
+                <textFieldExpression><![CDATA[$F{TOTALAMOUNT}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="260" y="0" width="140" height="20"/>
+                <textFieldExpression><![CDATA[$F{PRODUCT_VARIETIES}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="400" y="0" width="140" height="20"/>
+                <textFieldExpression><![CDATA[$F{PRODUCT_QUANTITIES}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>
